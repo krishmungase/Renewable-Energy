@@ -158,26 +158,3 @@ Save them in `screenshots/01-data/`.
 1. `ls -lh data/` showing the raw file and the two output files
 2. The terminal output of `prep/reshape.py` (the tables of dropped and kept rows)
 3. `head -5 data/energy_full.csv`
-
-## Viva questions for this step
-
-Why did you convert the data from wide to long?
-In long format every line has the same four fields, so a mapper can parse any line the same way and use the country and metric as part of the key. With 300 columns the mapper would need to know which column belongs to which country.
-
-Why did you change the country list from the plan?
-We checked coverage first. Poland's solar was 92% empty and the Netherlands' 2019 solar averaged 1 MW, which is not believable. A renewable share built on that data would be wrong, so we swapped in Czech Republic and Greece, which have full data.
-
-How did you find the bad values, and how did you remove them?
-The results told us. Pig's peak-hour output showed France at 158,000 MW for one hour, almost twice its real peak, and Hive's biggest-hourly-change query was topped by Spanish hours where load fell by a third and came back. We wrote rules for both directions: a reading far above the normal range and the hours around it is a spike; a load reading far below the hours around it is a dip; a day whose average load is under half of a normal day is a bad day. 70 readings were removed out of 1.48 million.
-
-How do you know the rules do not remove real data?
-We printed everything each rule would remove before using it. At first the day rule used 60%, and it caught Italian Easter days and lockdown Sundays, which are real. We lowered it to 50%.
-
-Why drop empty cells instead of writing 0?
-Zero is a real value (solar at night is 0). An empty cell means we do not know. Writing 0 would make averages and shares too low.
-
-What is the difference between MW and MWh?
-MW is power at one moment. MWh is energy over time. One hour at 1,000 MW is 1,000 MWh, so summing hourly MW values gives MWh.
-
-Are the hours local time?
-No, the file is in UTC. For the daily load curve (Step 6) Hive converts each country to its own time zone, because people's habits follow local clock time.

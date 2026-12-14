@@ -143,23 +143,3 @@ Save them in `screenshots/05-pig/`.
 3. `cat results/pig/full/top_wind_days.csv`
 4. The ResourceManager page (http://localhost:8088) with the 13 Pig jobs, whose names start with "PigLatin:peak_and_daily.pig"
 5. A Grunt session with `DESCRIBE` and `DUMP`
-
-## Viva questions for this step
-
-What is the difference between Pig and MapReduce?
-MapReduce is the engine. Pig is a language on top: Pig Latin describes the steps, and Pig compiles them into MapReduce jobs. A GROUP becomes a shuffle, a FILTER happens in the mapper, a JOIN becomes a job that reads both inputs.
-
-What is a relation, a bag and a tuple?
-A tuple is one row, like (DE, 2019-01-01, 43120.5). A bag is a collection of tuples. A relation is the outer bag that a statement produces, like `raw` or `clean`. After `GROUP`, each row holds the key and a bag of all rows with that key.
-
-What does SPLIT do, and why not three FILTERs?
-SPLIT sends each row to one or more output relations based on conditions, in one pass. Three FILTERs would describe three passes, although Pig's optimizer can often merge them.
-
-Why does ORDER need two jobs?
-To sort across several reducers, each reducer must get one range of keys. Pig first runs a small sampling job to find where to cut the ranges, then the real sort job.
-
-Is Pig lazy?
-Yes. Statements only build a plan. Nothing runs until `STORE` or `DUMP`. That is why Pig can see the whole script and merge steps (the MULTI_QUERY job).
-
-Why is the hour in Pig in UTC, but in Hive in local time?
-`ToDate(ts, format, 'UTC')` keeps the time zone of the data. We did the local-time conversion only in Hive (Step 6), where the daily load curves are drawn. In Pig's peak_hour_of_day, Central European countries show their peak at 9 to 10 UTC, which is 10 to 12 local time.

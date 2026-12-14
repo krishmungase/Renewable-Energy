@@ -206,32 +206,3 @@ Save them in `screenshots/06-hive/`.
 5. `results/hive/format_sizes.md` (CSV vs Parquet vs ORC) and `format_query_time.md`
 6. The Q1 query running, with its MapReduce stages, and its result
 7. The LAG query result (`top_load_changes.csv`) and `correlation.csv`
-
-## Viva questions for this step
-
-What is the difference between an external and a managed table? What happens on DROP?
-For an external table Hive stores only the definition and the location. DROP removes the definition; the files stay. For a managed table Hive owns the files in its warehouse folder, and DROP deletes them too.
-
-What is the metastore?
-A small database (Derby, here) with the table names, columns, types, file formats, locations and partitions. Hive asks it how to read the files. The data itself is in HDFS.
-
-Why is Parquet faster and smaller than CSV?
-It stores each column together, so a query reads only the columns it uses, and similar values in a column compress well. It also stores min and max values per block, so some blocks can be skipped. CSV must be read in full and every number parsed from text.
-
-What is a partition, and what is partition pruning?
-A partition is a sub-folder per value of the partition column, like `year=2019`. When a query filters on that column, Hive reads only the matching folders. That is pruning.
-
-Static vs dynamic partitioning?
-Static: you name the partition in the INSERT, `PARTITION (year=2019)`, one INSERT per value. Dynamic: `PARTITION (year)`, and Hive takes the value from the data and creates each folder.
-
-What is a map join, and why did you turn it off?
-In a map join the smaller table is loaded into memory on every map task, so rows are matched in the mappers and no shuffle is needed. It is faster when one side is small. Hive builds that in-memory table in a separate local process first, and on our setup that process crashed. With `hive.auto.convert.join=false`, Hive uses a reduce-side join: both tables are sent through the shuffle by join key and matched in the reducer.
-
-What does LAG do?
-It returns the value of a column from the previous row in a window. `PARTITION BY country` keeps countries apart, `ORDER BY ts` defines "previous". LEAD gives the next row.
-
-What is the difference between RANK and ROW_NUMBER?
-On a tie, RANK gives both rows the same number and skips the next (1, 1, 3). ROW_NUMBER always counts 1, 2, 3.
-
-Why is the hour converted to local time?
-People follow the clock on the wall. In UTC, Greece's evening peak would look two hours earlier than it is.

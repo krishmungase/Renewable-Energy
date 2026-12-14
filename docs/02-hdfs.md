@@ -145,26 +145,3 @@ Save them in `screenshots/02-hdfs/`. The script prints a `===== N. ... =====` he
 4. Section 6: fsck showing "Target Replicas is 2 but found 1" and "Under-replicated blocks: 1"
 5. Section 7: fsck back to 0 under-replicated blocks
 6. NameNode web page (http://localhost:9870) → Utilities → Browse the file system → `/energy/long/full_32mb/energy_full.csv`. Clicking the file shows its 2 blocks with their IDs.
-
-## Viva questions for this step
-
-What is a block, and why is the default 128 MB?
-A block is the unit HDFS stores and copies. It is large because HDFS is built for big files read from start to end. A large block keeps the NameNode's list short (the NameNode holds it all in memory) and makes the time spent finding a block small compared to the time spent reading it.
-
-How many map tasks would a job start on each copy of energy_full.csv?
-By default one map task per input split, and one split per block. The 128 MB copy gives 1 map task and the 32 MB copy gives 2.
-
-If a file is 1 KB, does it use 128 MB of disk?
-No. A block only takes as much disk space as the data in it. The 128 MB is an upper limit, not a fixed size. Many small files are still a problem, because each one costs memory in the NameNode.
-
-What happens when you set replication to 2 on one machine?
-The target becomes 2, but HDFS will not put two copies of a block on the same DataNode. The block stays at 1 copy and fsck reports it as under-replicated. The data is still readable and the status stays HEALTHY.
-
-What does fsck check? Does it fix anything?
-It asks the NameNode, for each file, how many blocks it has, how many live copies each block has, and where they are. It reports missing, corrupt, under- and over-replicated blocks. It does not repair. Re-replication is done by the NameNode on its own.
-
-What is the difference between `-setrep 2` and `-setrep -w 2`?
-Both set the target. `-w` also waits until every block actually has 2 copies. On our one-node setup that never happens, so `-w` would hang.
-
-Can you change the block size of a file that is already in HDFS?
-No. It is fixed when the file is written. To change it you copy or upload the file again with the new size, which is what we did for `full_32mb`.

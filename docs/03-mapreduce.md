@@ -214,38 +214,3 @@ Save them in `screenshots/03-mapreduce/`.
 5. `hdfs dfs -ls /energy/output/mr/avgload_full_combiner` showing 3 part files, and `hdfs dfs -cat` of each one showing whole countries per file
 6. The BAD_LINES demo counters
 7. `results/mr/counters_full.md` (combiner vs no combiner)
-
-## Viva questions for this step
-
-What does the mapper do in Job A?
-It reads one line, checks that it is valid, keeps it only if the metric is load, and emits the key "country,year" with the value (load, 1).
-
-What is a combiner and when is it safe to use?
-A reducer that runs on the map side before the shuffle, to shrink the data sent to reducers. It is safe when the operation gives the same result no matter how the values are grouped and in what order: sum, count, max and min are safe; average and median are not. Its input and output types must equal the map output types.
-
-Why can't the combiner compute the average?
-An average of averages is wrong when groups have different sizes. avg(1, 2, 3) = 2, avg(5) = 5, and avg(2, 5) = 3.5, but the real average is 2.75. So we pass sums and counts and divide only once, in the reducer.
-
-How much did the combiner help?
-Job A: reducer input fell from 494,920 records to 59, and shuffle bytes from 12.9 MB to 1.5 KB. Job B: 1,480,855 to 688 records, 90.3 MB to 42 KB.
-
-Why are there 688 combine output records but only 678 keys?
-The map output was spilled to disk more than once, and the combiner runs once per spill. A key split across two spills comes out twice. The reducer adds both, so the result is still correct.
-
-What does your partitioner do, and what happens with 1 reducer?
-It sends all keys of one country to the same reducer, by hashing only the country. With 1 reducer every key goes to reducer 0 regardless, so it changes nothing.
-
-Why is the partition split 2, 2 and 6?
-Only 10 different countries get hashed, so the hash cannot spread them evenly. That is called partition skew.
-
-Why is there only 1 map task?
-One map task per input split, and one split per HDFS block by default. The 52.9 MB file is a single 128 MB block.
-
-What are counters used for?
-To count events across all tasks, like bad lines or records per metric, without writing extra output. Hadoop adds them up from all tasks and shows the totals in the job log and the web UI.
-
-Why is Hadoop "provided" in pom.xml?
-The cluster already has the Hadoop jars, so we compile against them but do not pack them into our jar. Our jar is 19 KB.
-
-Why did you write your own Writable classes?
-Hadoop sends values between machines in its own binary format. A custom class must say how to write its fields (`write`) and read them back in the same order (`readFields`). We need a pair (sum, count) and a group of six numbers, which no built-in type provides.

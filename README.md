@@ -25,7 +25,7 @@ Renewable share = (solar + wind) / load. Answers, with numbers and charts, are i
 
 ## Documentation
 
-Read in this order. Each page says what the step does, how to run it, what we got, what went wrong, which screenshots to take, and the viva questions for that step.
+Read in this order. Each page says what the step does, how to run it, what we got, what went wrong and which screenshots to take.
 
 | Step | Page | One line |
 |---|---|---|
@@ -38,9 +38,6 @@ Read in this order. Each page says what the step does, how to run it, what we go
 | 7 | [Charts](docs/07-charts.md) | Charts drawn from Hive and Pig output |
 | 8 | [Scale test](docs/08-scale-test.md) | Same jobs on 9 MB, 53 MB and 264 MB |
 | | [Findings](docs/09-findings.md) | Answers to the five questions |
-| | [Viva notes](docs/10-viva.md) | All likely viva questions in one place |
-
-[PLAN.md](PLAN.md) is the plan we wrote before starting. Where we changed something (countries, formulas), the step's doc says what and why.
 
 ## Requirements checklist
 
@@ -95,11 +92,10 @@ bash setup/stop-hadoop.sh
 ```text
 P11-Energy/
   README.md        this file
-  PLAN.md          the original plan
   env.sh           source this first; puts all tools on PATH
   requirements.txt Python packages
   run_all.py       scale test (Step 8)
-  docs/            one page per step, plus findings and viva notes
+  docs/            one page per step, plus findings
   setup/           Hadoop and Hive config, start/stop scripts
   prep/            reshape.py (wide CSV to long CSV)
   hdfs/            hdfs_commands.sh
@@ -110,7 +106,7 @@ P11-Energy/
   results/         every output: CSVs, counters, logs, timing tables
   screenshots/     one folder per step (added by each member)
   report/          final report (PDF)
-  slides/          P11_Energy_Presentation.pptx (21 slides, speaker notes), the same as PDF, build_slides.js
+  slides/          P11_Energy_Presentation.pptx (21 slides, speaker notes) and the same as PDF
 ```
 
 `data/` (the downloaded and reshaped CSVs) is not in git; anyone can rebuild it with the Step 1 commands.

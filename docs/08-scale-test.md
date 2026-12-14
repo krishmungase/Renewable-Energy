@@ -91,20 +91,3 @@ Save them in `screenshots/08-scale/`.
 2. The terminal while `run_all.py` runs (it prints one line per job)
 3. `results/scale/scale_results.md`
 4. ResourceManager page (http://localhost:8088) during the x5 run, showing 2 map tasks
-
-## Viva questions for this step
-
-Why did the full run take much less than 5.7 times the sample time, with 5.7 times more data?
-A job has a fixed start-up cost (YARN starts an ApplicationMaster container, then map and reduce containers, each a new Java process). On this laptop that is around 20 seconds, while reading and processing 50 MB takes only a few seconds. So the time is mostly fixed cost, and the part that grows with data is small.
-
-What changed when you used 32 MB blocks?
-The job got 2 map tasks instead of 1, because one split is made per block. On one laptop that does not make it faster: the two tasks share the same CPU and disk, and the extra container costs start-up time. On a cluster the two tasks would run on two machines in parallel.
-
-Why did the x5 run get only 2 map tasks?
-The file is 264,477,150 bytes, which is 252 MiB. Two 128 MiB blocks hold 256 MiB, so it fits in 2 blocks, and there is one split per block. In "MB" it looks like more than 256, but HDFS counts in MiB (1 MiB = 1,048,576 bytes).
-
-Why does Hive take longer than the Java job for the same question?
-Each Hive query is compiled into one or more MapReduce jobs, plus the time to compile the query and talk to the metastore. The join query needs 3 jobs (one per GROUP BY side, one for the join and window), so it pays the start-up cost three times.
-
-Is this a fair test of Hadoop's speed?
-Not really. Hadoop is built for data much larger than one machine's memory, spread over many machines. On a laptop with 264 MB, a single Python script would be faster. The test shows how the work is split (map tasks per block, shuffle sizes, record counts grow linearly) rather than raw speed.

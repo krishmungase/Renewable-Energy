@@ -146,23 +146,3 @@ Save them in `screenshots/00-setup/`.
 3. NameNode web page (http://localhost:9870), Overview tab, showing 1 live DataNode
 4. ResourceManager web page (http://localhost:8088), Nodes page, showing 1 healthy node
 5. `pig -version` and `beeline -u jdbc:hive2:// -e "show databases;"`
-
-## Viva questions for this step
-
-What is pseudo-distributed mode, and how is it different from local mode?
-All Hadoop daemons run as separate processes on one machine and talk over network ports, so the setup behaves like a real cluster with one node. In local mode there are no daemons: a job runs in one Java process and reads the normal file system.
-
-What do the NameNode and the DataNode do?
-The NameNode stores metadata: file names, folders, and which blocks make up each file and where they are. The DataNode stores the blocks. If the NameNode is lost, the blocks are still on disk but nobody knows which file they belong to.
-
-What do the ResourceManager and the NodeManager do?
-The ResourceManager is YARN's master. It hands out containers (memory plus CPU) to jobs. Each NodeManager runs on a worker machine, starts the containers, and reports back. Here we have one of each.
-
-Why is replication set to 1?
-Replication means how many DataNodes hold a copy of each block. We have one DataNode, so a second copy has nowhere to go.
-
-Why did you not use start-dfs.sh?
-It uses SSH to start daemons on every worker, and SSH to localhost is off on our Macs. `hdfs --daemon start` starts the same daemons without SSH.
-
-Where is the HDFS data physically stored?
-In `.hdfs-data/dfs/data/` on the laptop disk, as `blk_...` files. HDFS is a layer over normal disks; it splits files into blocks and tracks them.

@@ -48,17 +48,3 @@ Every value that matters is written on the chart (the percentages in chart 1, th
 ## Screenshots to take
 
 Save them in `screenshots/07-charts/`: the terminal running `make_charts.py`, and the `charts/` folder. The PNG files themselves go into the report.
-
-## Viva questions for this step
-
-Where does the data for the charts come from?
-From the CSV files Hive and Pig wrote to HDFS, copied to `results/` by our export scripts. The chart script only draws; it does no analysis.
-
-Why a heatmap and not a line chart for the yearly share?
-Ten lines in ten colours are hard to tell apart. A heatmap shows all 59 numbers at once, written in the cells, and the colour shows the pattern (Denmark dark at the top, Czechia light at the bottom, everything getting darker to the right).
-
-Why are wind and load "indexed" in chart 3?
-They have very different sizes. Dividing each by its own average puts both around 100, so you can see when each is above or below its normal level, on one axis. A second y-axis would let us make the lines look as close or as far apart as we liked.
-
-What does the scatter plot show?
-Each dot is one hour of 2019 in Germany. The column of dots at 0 GW solar is the night. In daylight, more solar goes with higher load, but loosely: r = 0.31. The two clouds (around 65 GW and 50 GW load) are working days and weekends.

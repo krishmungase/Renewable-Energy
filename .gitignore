@@ -21,3 +21,13 @@ __pycache__/
 .idea/
 .vscode/
 node_modules/
+
+# Private team notes, not for submission
+PLAN.md
+docs/10-viva.md
+
+# Slide build tooling (only the finished .pptx and .pdf are submitted)
+slides/build_slides.js
+slides/package.json
+slides/package-lock.json
+slides/assets/
