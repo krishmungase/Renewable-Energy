@@ -21,22 +21,22 @@ const OUT = path.join(__dirname, "P11_Energy_Presentation.pptx");
 
 // ---------------------------------------------------------------- theme
 const THEME = {
-  name: "P11 Energy",
-  headFontFace: "Montserrat",
-  bodyFontFace: "Montserrat",
+  name: "P11 Energy (blue wave)",
+  headFontFace: "Montserrat ExtraBold",
+  bodyFontFace: "Montserrat Medium",
   colors: {
-    dk1: "14213D",     // navy: dark slides, main text
-    lt1: "FCFCFB",     // slide background, same as the chart images
-    dk2: "45506A",     // softer text
-    lt2: "E7EBEF",     // hairlines, light fills
-    accent1: "17807F", // wind teal
-    accent2: "D98A1C", // solar amber
-    accent3: "6B7785", // muted grey
-    accent4: "B8482F", // rust, for problems
-    accent5: "A9D3D2", // light teal
+    dk1: "00152C",     // ink: main text
+    lt1: "FFFEFA",     // off-white page
+    dk2: "56617A",     // muted body text
+    lt2: "EDF3FB",     // light blue tint for fills
+    accent1: "1F64C4", // blue: numbers, highlights
+    accent2: "D98A1C", // solar amber (matches the charts)
+    accent3: "8B92A8", // grey
+    accent4: "B3261E", // red, for problems
+    accent5: "BFD3F2", // light blue
     accent6: "F6DFB5", // light amber
-    hlink: "17807F",
-    folHlink: "6B7785",
+    hlink: "1F64C4",
+    folHlink: "003878",
   },
 };
 const HEX = THEME.colors;
@@ -48,57 +48,41 @@ pres.author = "Sakshi Deshmukh, Vaishnavi Bhosale, Snehal Mane, Krishna Mungase"
 pres.subject = "Big Data Analytics project, MIT Academy of Engineering";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
+const NAVY = "003878";            // title colour, from the reference deck
+const SEMI = "Montserrat SemiBold"; // used for bold body text
+const WAVE = (f) => path.join(__dirname, "assets", f);
 
 const W = 13.333, H = 7.5, MX = 0.6;
 
 // ---------------------------------------------------------------- layouts
-pres.defineSlideMaster({
-  title: "TITLE",
-  background: { color: C.text1 },
-  objects: [
-    { placeholder: { options: { name: "title", type: "title", x: MX, y: 2.35, w: 8.2, h: 1.9,
-        fontFace: THEME.headFontFace, fontSize: 36, bold: true, color: C.background1, valign: "top", align: "left", margin: 0 },
-      text: "Title" } },
-  ],
-});
+const BG = "FFFEFA";
+// blue line-wave art in the corners, as in the reference deck
+const softWaves = [
+  { image: { path: WAVE("wave_soft.png"), x: 10.3, y: -2.2, w: 4.6, h: 4.6 } },
+  { image: { path: WAVE("wave_soft_bl.png"), x: -4.9, y: 4.3, w: 5.6, h: 5.6 } },
+];
+const bigWaves = [
+  { image: { path: WAVE("wave.png"), x: 7.9, y: -1.49, w: 7.48, h: 7.5 } },
+  { image: { path: WAVE("wave_soft_bl.png"), x: -4.9, y: 4.3, w: 5.6, h: 5.6 } },
+];
 
-pres.defineSlideMaster({
-  title: "DIVIDER",
-  background: { color: C.text1 },
-  objects: [
-    { placeholder: { options: { name: "title", type: "title", x: MX, y: 3.55, w: 11, h: 1.0,
-        fontFace: THEME.headFontFace, fontSize: 36, bold: true, color: C.background1, valign: "top", align: "left", margin: 0 },
-      text: "Title" } },
-    { placeholder: { options: { name: "body", type: "body", x: MX, y: 4.6, w: 10, h: 0.9,
-        fontFace: THEME.bodyFontFace, fontSize: 16, color: C.accent5, valign: "top", align: "left", margin: 0 },
-      text: "Subtitle" } },
-  ],
-});
+pres.defineSlideMaster({ title: "TITLE", background: { color: BG }, objects: bigWaves });
 
 pres.defineSlideMaster({
   title: "CONTENT",
-  background: { color: C.background1 },
+  background: { color: BG },
   margin: [0.5, 0.6, 0.6, 0.6],
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: MX, y: 0.62, w: W - 2 * MX, h: 0.7,
-        fontFace: THEME.headFontFace, fontSize: 26, bold: true, color: C.text1, valign: "top", align: "left", margin: 0 },
+    ...softWaves,
+    { placeholder: { options: { name: "title", type: "title", x: MX, y: 0.5, w: W - 2 * MX, h: 0.8,
+        fontFace: THEME.headFontFace, fontSize: 26, bold: false, color: NAVY, valign: "bottom", align: "left", margin: 0 },
       text: "Title" } },
-    { text: { text: "P11 · Electricity load and renewable energy in Europe",
-        options: { x: MX, y: H - 0.45, w: 8, h: 0.3, fontSize: 9, color: C.accent3, margin: 0 } } },
   ],
-  slideNumber: { x: W - MX - 0.6, y: H - 0.45, w: 0.6, h: 0.3, fontSize: 9, color: C.accent3, align: "right",
-    fontFace: THEME.bodyFontFace },
+  slideNumber: { x: W - MX - 0.6, y: 0.37, w: 0.6, h: 0.3, fontSize: 10, color: HEX.dk1, align: "right",
+    fontFace: SEMI },
 });
 
-pres.defineSlideMaster({
-  title: "DARK",
-  background: { color: C.text1 },
-  objects: [
-    { placeholder: { options: { name: "title", type: "title", x: MX, y: 0.9, w: W - 2 * MX, h: 1.0,
-        fontFace: THEME.headFontFace, fontSize: 34, bold: true, color: C.background1, valign: "middle", align: "left", margin: 0 },
-      text: "Title" } },
-  ],
-});
+pres.defineSlideMaster({ title: "DARK", background: { color: BG }, objects: bigWaves });
 
 // ---------------------------------------------------------------- helpers
 let objN = 0;
@@ -107,28 +91,23 @@ const nm = (s) => `${s}-${++objN}`;
 function card(slide, x, y, w, h, fill) {
   // white card with a soft shadow; pass a fill for a coloured card
   const opts = { x, y, w, h, rectRadius: 0.1, objectName: nm("card"),
-    fill: { color: fill || "FFFFFF" }, line: { color: fill || "E3E7EC", width: fill ? 0 : 0.75 } };
-  if (!fill) opts.shadow = { type: "outer", color: "14213D", opacity: 0.08, blur: 8, offset: 2, angle: 90 };
+    fill: { color: fill || "FFFFFF" }, line: { color: fill || "D6E0EE", width: fill ? 0 : 0.75 } };
+  if (!fill) opts.shadow = { type: "outer", color: NAVY, opacity: 0.08, blur: 8, offset: 2, angle: 90 };
   slide.addShape(pres.shapes.ROUNDED_RECTANGLE, opts);
 }
 let currentEyebrow = "";
 function eyebrow(slide) {
-  slide.addText(currentEyebrow.toUpperCase(), { x: MX, y: 0.33, w: 8, h: 0.28, isTextBox: true, margin: 0,
-    fontSize: 11, bold: true, color: C.accent1, charSpacing: 3, objectName: nm("eyebrow") });
+  // section label left out to match the reference deck
 }
 let lastSection = "";
-function divider(section, num, title, sub) {
+function divider(section) {
+  // section cards removed to keep the deck short; only the section and eyebrow are set
   if (section !== lastSection) pres.addSection({ title: section });
   lastSection = section;
   currentEyebrow = section;
-  const s = pres.addSlide({ masterName: "DIVIDER", sectionTitle: section });
-  s.addText(num, { x: MX, y: 1.6, w: 4, h: 1.8, isTextBox: true, margin: 0, fontSize: 110, bold: true,
-    color: C.accent1, objectName: nm("divnum") });
-  s.addText(title, { placeholder: "title" });
-  s.addText(sub, { placeholder: "body" });
-  return s;
 }
 function text(slide, t, o) {
+  if (o && o.bold && !o.fontFace) o = Object.assign({}, o, { bold: false, fontFace: SEMI });
   slide.addText(t, Object.assign({ isTextBox: true, margin: 0, fontSize: 15, color: C.text2,
     valign: "top", objectName: nm("text") }, o));
 }
@@ -166,32 +145,28 @@ currentEyebrow = "Introduction";
 lastSection = "Introduction";
 {
   const s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Introduction" });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX, y: 0.55, w: 3.6, h: 1.15, rectRadius: 0.1,
-    fill: { color: "FFFFFF" }, line: { color: "FFFFFF", width: 0 }, objectName: nm("logobadge") });
-  s.addImage({ path: LOGO, x: MX + 0.2, y: 0.55 + (1.15 - 3.2 * 110 / 450) / 2, w: 3.2, h: 3.2 * 110 / 450,
-    altText: "MIT Academy of Engineering logo", objectName: nm("logo") });
-  text(s, "BIG DATA ANALYTICS  ·  PROJECT P11", { x: MX, y: 1.95, w: 8, h: 0.3, fontSize: 12, bold: true,
-    color: C.accent5, charSpacing: 3 });
-  s.addText("Electricity Load and Renewable Energy in Europe", { placeholder: "title" });
+  s.addImage({ path: LOGO, x: MX, y: 0.55, w: 2.6, h: 2.6 * 110 / 450, altText: "MIT Academy of Engineering logo",
+    objectName: nm("logo") });
+  text(s, "Electricity Load", { x: MX, y: 1.45, w: 8.5, h: 1.1, fontFace: THEME.headFontFace, fontSize: 60, color: NAVY });
+  text(s, "and Renewable Energy\nin Europe", { x: MX, y: 2.55, w: 8.5, h: 1.5, fontFace: THEME.headFontFace,
+    fontSize: 36, color: C.text1, lineSpacingMultiple: 0.95 });
+  text(s, "Big Data Analytics  ·  Project P11", { x: MX, y: 4.2, w: 7, h: 0.4, fontSize: 17, fontFace: SEMI, color: NAVY });
   text(s, "Six years of hourly data for ten countries, analysed with HDFS, Java MapReduce, Pig and Hive",
-    { x: MX, y: 4.35, w: 7.8, h: 0.8, fontSize: 16, color: C.accent5 });
-  text(s, "Guided by Prof. Suvidha Shaha  ·  Final Year B.Tech Computer Engineering  ·  2026–27",
-    { x: MX, y: 6.55, w: 9, h: 0.35, fontSize: 11, color: C.accent3 });
-  const team = [["Sakshi Deshmukh", "202301040191"], ["Vaishnavi Bhosale", "202301040118"],
-    ["Snehal Mane", "202301040076"], ["Krishna Mungase", "202301040029"]];
-  text(s, "TEAM", { x: 9.55, y: 1.95, w: 3, h: 0.3, fontSize: 12, bold: true, color: C.accent5, charSpacing: 3 });
-  team.forEach(([n, id], i) => {
-    const y = 2.4 + i * 0.85;
-    text(s, n, { x: 9.55, y, w: 3.2, h: 0.35, fontSize: 15, bold: true, color: C.background1 });
-    text(s, id, { x: 9.55, y: y + 0.36, w: 3.2, h: 0.3, fontSize: 11, color: C.accent3 });
+    { x: MX, y: 4.65, w: 7.6, h: 0.4, fontSize: 13, color: C.text2 });
+  const team = ["Sakshi Deshmukh", "Vaishnavi Bhosale", "Snehal Mane", "Krishna Mungase"];
+  team.forEach((n, i) => {
+    s.addText(n, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x: MX + (i % 2) * 2.75,
+      y: 5.3 + Math.floor(i / 2) * 0.48, w: 2.55, h: 0.36, fill: { color: NAVY }, line: { type: "none" },
+      color: "FFFFFF", fontFace: SEMI, fontSize: 12, align: "center", valign: "middle", margin: 0, objectName: nm("pill") });
   });
+  text(s, "Guide: Prof. Suvidha Shaha  |  Final Year B.Tech CE  |  2026-27", { x: MX, y: 6.45, w: 8, h: 0.3,
+    fontSize: 11, color: C.text2 });
   s.addNotes("Presenter: Krishna. Introduce the team and the topic in one line: we took real hourly electricity data for ten European countries and answered five questions a grid operator would ask, using only Hadoop tools.");
 }
 
 // ================================================================= 2. Problem
 {
-  const d = divider("Introduction", "01", "The problem and the data", "Five questions about European electricity, 1.48 million hourly readings");
-  d.addNotes("Presenter: Krishna.");
+  divider("Introduction");
 }
 {
   const s = content("Introduction");
@@ -262,9 +237,9 @@ divider("Implementation", "02", "How we built it", "HDFS, two Java MapReduce job
   const box = (x, y, w, t1, t2, fill, dark) => {
     card(s, x, y, w, 1.1, fill);
     text(s, t1, { x: x + 0.2, y: y + 0.18, w: w - 0.4, h: 0.4, fontSize: 16, bold: true, align: "center",
-      color: dark ? C.background1 : C.text1 });
+      color: dark ? "FFFFFF" : C.text1 });
     text(s, t2, { x: x + 0.2, y: y + 0.6, w: w - 0.4, h: 0.4, fontSize: 12, align: "center",
-      color: dark ? C.background1 : C.text2 });
+      color: dark ? "FFFFFF" : C.text2 });
   };
   const arrow = (x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, { x: x1, y: y1, w: x2 - x1, h: y2 - y1,
     line: { color: HEX.accent3, width: 1.5, endArrowType: "triangle" }, objectName: nm("arrow") });
@@ -329,7 +304,7 @@ divider("Implementation", "02", "How we built it", "HDFS, two Java MapReduce job
 // ================================================================= 6. MapReduce
 {
   const s = content("Implementation");
-  s.addText("MapReduce in Java: two jobs, combiner, partitioner, counters", { placeholder: "title" });
+  s.addText("MapReduce in Java: combiner, partitioner, counters", { placeholder: "title" });
   takeaway(s, MX, 1.45, 4.0, 2.2, "Job A: average load",
     "Mapper emits (country,year) → (sum, count). Combiner adds sums and counts but never divides; the reducer divides once.");
   takeaway(s, MX, 3.85, 4.0, 2.2, "Job B: renewable share",
@@ -430,7 +405,7 @@ divider("Results", "03", "Answers to the five questions", "Every chart is drawn 
   stat(s, 8.5, 3.0, 4.2, "23% → 34%", "Germany: wind rose from 8.8 to 14.1 GW", C.accent2, 30);
   takeaway(s, 8.5, 4.45, 4.23, 1.75, "All rose except Czechia",
     "France is 9th: most of its power is nuclear, which this share does not count.");
-  s.addNotes("Presenter: Snehal. Read the heatmap top to bottom: ranking is stable, everything gets darker to the right. 2020 is January to September only and includes lockdowns, so load was lower. On 16 May 2020 Danish wind and solar made 131% of Danish load; the rest was exported.");
+  s.addNotes("Presenter: Vaishnavi. Read the heatmap top to bottom: ranking is stable, everything gets darker to the right. 2020 is January to September only and includes lockdowns, so load was lower. On 16 May 2020 Danish wind and solar made 131% of Danish load; the rest was exported.");
 }
 
 // ================================================================= 10. Q2
@@ -449,7 +424,7 @@ divider("Results", "03", "Answers to the five questions", "Every chart is drawn 
     text(s, a, { x, y: 5.95, w: 3.9, h: 0.4, fontSize: 16, bold: true, color: c });
     text(s, b, { x, y: 6.35, w: 3.9, h: 0.4, fontSize: 13 });
   });
-  s.addNotes("Presenter: Snehal. Hours are local clock time (converted in Hive). Spain, Greece and Italy use about the same in both seasons because air conditioning replaces heating. Greece's summer midday peak is almost as high as its winter evening peak.");
+  s.addNotes("Presenter: Vaishnavi. Hours are local clock time (converted in Hive). Spain, Greece and Italy use about the same in both seasons because air conditioning replaces heating. Greece's summer midday peak is almost as high as its winter evening peak.");
 }
 
 // ================================================================= 11. Q3
@@ -526,64 +501,30 @@ divider("Wrap-up", "04", "Scale, problems and conclusion", "What changed with mo
   stat(s, 8.5, 3.15, 4.2, "Exactly 5×", "records on the ×5 file, and identical averages: a free correctness check", C.accent2, 28);
   takeaway(s, MX, 4.95, 12.13, 1.45, "More map tasks were slower here",
     "Two tasks share one laptop's CPU and disk and pay for an extra container. On a real cluster they would run on two machines.");
-  s.addNotes("Presenter: Krishna. Viva: why is the full run not 5.7 times slower? Fixed start-up cost. Why did x5 get 2 map tasks and not 3? 264,477,150 bytes is 252 MiB, which fits in two 128 MiB blocks. On the x5 run the combiner ran again while merging spill files: combine input was larger than map output.");
-}
-
-// ================================================================= 15. Problems
-{
-  const s = content("Wrap-up");
-  s.addText("What went wrong, and how we fixed it", { placeholder: "title" });
-  const probs = [
-    ["No SSH to localhost", "start-dfs.sh failed; we start each daemon with --daemon start"],
-    ["Missing jar in YARN tasks", "Pig and Hive need commons-collections 3; shipped with every job"],
-    ["Managed became external", "Hive 4 default; turned off in hive-site.xml"],
-    ["Map join crashed", "local child process lost our settings; reduce-side join instead"],
-    ["Only 1 reducer ran", "mapreduce.job.reduces already defaults to 1; own setting"],
-    ["Bad source data", "70 readings found through our own results; 3 pipeline re-runs"],
-  ];
-  probs.forEach(([a, b], i) => {
-    const col = i % 3, row = Math.floor(i / 3);
-    const x = MX + col * 4.1, y = 1.5 + row * 2.4;
-    card(s, x, y, 3.85, 2.15);
-    numberedCircle(s, x + 0.3, y + 0.3, i + 1, i === 5 ? C.accent4 : C.accent1);
-    text(s, a, { x: x + 0.3, y: y + 0.95, w: 3.3, h: 0.4, fontSize: 15, bold: true, color: C.text1 });
-    text(s, b, { x: x + 0.3, y: y + 1.35, w: 3.3, h: 0.7, fontSize: 13 });
-  });
-  s.addNotes("Presenter: any member. Each problem is written up in the step's doc in the repository. The most useful lesson: unrealistic results (158 GW in France, Spanish one-hour dips) showed us errors in the data that a look at the raw file would have missed.");
+  s.addNotes("Presenter: Sakshi. Viva: why is the full run not 5.7 times slower? Fixed start-up cost. Why did x5 get 2 map tasks and not 3? 264,477,150 bytes is 252 MiB, which fits in two 128 MiB blocks. On the x5 run the combiner ran again while merging spill files: combine input was larger than map output.");
 }
 
 // ================================================================= 16. Conclusion
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Wrap-up" });
-  s.addText("Conclusion", { placeholder: "title" });
+  text(s, "Thank you", { x: MX, y: 0.75, w: 8, h: 1.3, fontFace: THEME.headFontFace, fontSize: 66, color: NAVY });
+  text(s, "Questions?", { x: MX, y: 1.95, w: 8, h: 0.9, fontFace: THEME.headFontFace, fontSize: 40, color: C.text1 });
   const pts = [
-    ["Every requirement met", "HDFS, 2 Java jobs with combiner + partitioner + counters, 10 Pig operators, 5 kinds of Hive table, 9 charts, scale test"],
+    ["Every requirement met", "HDFS, 2 Java jobs with combiner, partitioner and counters, 10 Pig operators, 5 kinds of Hive table, 9 charts, scale test"],
     ["Tools agree", "MapReduce, Hive and pandas give the same numbers"],
     ["Answers", "Denmark leads, Germany grew most; wind fits demand by season; morning ramp is hardest; solar weakly tied to load"],
   ];
   pts.forEach(([a, b], i) => {
-    const y = 2.2 + i * 1.25;
-    text(s, a, { x: MX, y, w: 3.6, h: 0.5, fontSize: 18, bold: true, color: C.accent5 });
-    text(s, b, { x: 4.4, y, w: 8.3, h: 1.0, fontSize: 16, color: C.background1 });
+    const x = MX + i * 2.55;
+    s.addText(a, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y: 3.35, w: 2.35, h: 0.36,
+      fill: { color: NAVY }, line: { type: "none" }, color: "FFFFFF", fontFace: SEMI, fontSize: 12,
+      align: "center", valign: "middle", margin: 0, objectName: nm("pill") });
+    text(s, b, { x, y: 3.9, w: 2.35, h: 1.7, fontSize: 13, color: C.text1 });
   });
-  text(s, "github.com/krishmungase/P11-Energy", { x: MX, y: 6.2, w: 8, h: 0.4, fontSize: 16, bold: true,
-    color: C.accent6 });
-  text(s, "Next: data after 2021, hydro and prices; a multi-node cluster", { x: MX, y: 6.65, w: 10, h: 0.4,
-    fontSize: 13, color: C.accent5 });
-  s.addNotes("Presenter: Snehal. Close with the repository link: code, results, logs and one documentation page per step. Then invite questions.");
-}
-
-// ================================================================= 17. Thanks
-{
-  const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Wrap-up" });
-  s.addText("Thank you", { placeholder: "title" });
-  text(s, "Questions?", { x: MX, y: 2.1, w: 8, h: 0.8, fontFace: THEME.headFontFace, fontSize: 28,
-    color: C.accent5 });
-  text(s, "Sakshi Deshmukh · Vaishnavi Bhosale · Snehal Mane · Krishna Mungase", { x: MX, y: 5.9, w: 12, h: 0.4,
-    fontSize: 15, color: C.background1 });
-  text(s, "Guide: Prof. Suvidha Shaha · MIT Academy of Engineering, Alandi (D), Pune", { x: MX, y: 6.35, w: 12,
-    h: 0.4, fontSize: 13, color: C.accent5 });
-  s.addNotes("All members. Likely questions are collected in docs/10-viva.md.");
+  text(s, "github.com/krishmungase/P11-Energy", { x: MX, y: 5.85, w: 8, h: 0.35, fontSize: 13, fontFace: SEMI, color: NAVY });
+  text(s, "Sakshi Deshmukh, Vaishnavi Bhosale, Snehal Mane, Krishna Mungase", { x: MX, y: 6.3, w: 8, h: 0.3,
+    fontSize: 11, fontFace: SEMI, color: NAVY });
+  s.addNotes("Presenter: Krishna. Close with the repository link: code, results, logs and one documentation page per step. Then thank the panel and invite questions. Likely questions are in docs/10-viva.md.");
 }
 
 // ---------------------------------------------------------------- write
