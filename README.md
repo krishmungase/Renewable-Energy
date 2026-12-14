@@ -12,38 +12,22 @@ Dataset: Open Power System Data. 2020. Data Package Time series. Version 2020-10
 4. Which hours show the largest changes in load?
 5. How strongly is solar generation related to load?
 
-Renewable share = (solar + wind) / load. Answers, with numbers and charts, are in [docs/09-findings.md](docs/09-findings.md).
+Renewable share = (solar + wind) / load.
 
 ## Team
 
-| Member | GitHub | Part | Folders | Docs |
-|---|---|---|---|---|
-| Krishna Mungase | [krishmungase](https://github.com/krishmungase) | Setup, data preparation, HDFS, scale test | `setup/`, `env.sh`, `prep/`, `hdfs/`, `run_all.py` | [00](docs/00-setup.md), [01](docs/01-data.md), [02](docs/02-hdfs.md), [08](docs/08-scale-test.md) |
-| Sakshi Deshmukh | [deshmukh-sakshi](https://github.com/deshmukh-sakshi) | MapReduce in Java | `mapreduce/` | [03](docs/03-mapreduce.md) |
-| Vaishnavi Bhosale | [Vaishnavi063](https://github.com/Vaishnavi063) | Pig and Hive | `pig/`, `hive/` | [05](docs/05-pig.md), [06](docs/06-hive.md) |
-| Snehal Mane | [Sneh913](https://github.com/Sneh913) | Charts, findings, report, slides | `charts/`, `report/`, `slides/` | [07](docs/07-charts.md), [09](docs/09-findings.md) |
-
-## Documentation
-
-Read in this order. Each page says what the step does, how to run it, what we got, what went wrong and which screenshots to take.
-
-| Step | Page | One line |
-|---|---|---|
-| 0 | [Setup](docs/00-setup.md) | Hadoop 3.4.2 in pseudo-distributed mode, Pig 0.18.0, Hive 4.2.1, JDK 21 |
-| 1 | [Data](docs/01-data.md) | Download, pick 10 countries, wide to long, remove bad values |
-| 2 | [HDFS](docs/02-hdfs.md) | Folders, 32 MB block size, fsck, replication 2 on one node |
-| 3 | [MapReduce](docs/03-mapreduce.md) | Two Java jobs with combiner, partitioner and counters |
-| 5 | [Pig](docs/05-pig.md) | Peak hours and daily generation, 10 Pig operators |
-| 4, 6 | [Hive](docs/06-hive.md) | External, managed, partitioned and Parquet/ORC tables; analysis queries |
-| 7 | [Charts](docs/07-charts.md) | Charts drawn from Hive and Pig output |
-| 8 | [Scale test](docs/08-scale-test.md) | Same jobs on 9 MB, 53 MB and 264 MB |
-| | [Findings](docs/09-findings.md) | Answers to the five questions |
+| Member | GitHub | Part | Folders |
+|---|---|---|---|
+| Krishna Mungase | [krishmungase](https://github.com/krishmungase) | Setup, data preparation, HDFS, scale test | `setup/`, `env.sh`, `prep/`, `hdfs/`, `run_all.py` |
+| Sakshi Deshmukh | [deshmukh-sakshi](https://github.com/deshmukh-sakshi) | MapReduce in Java | `mapreduce/` |
+| Vaishnavi Bhosale | [Vaishnavi063](https://github.com/Vaishnavi063) | Pig and Hive | `pig/`, `hive/` |
+| Snehal Mane | [Sneh913](https://github.com/Sneh913) | Charts, findings, report, slides | `charts/` |
 
 ## Requirements checklist
 
 | Requirement | Where |
 |---|---|
-| HDFS: 3+ directories | 6 folders under `/energy`, [docs/02](docs/02-hdfs.md) |
+| HDFS: 3+ directories | 6 folders under `/energy`, `hdfs/hdfs_commands.sh` |
 | HDFS: fsck output | `results/hdfs/05_fsck_*.txt` |
 | HDFS: replication change | `setrep 2` and back, `results/hdfs/06_*.txt` |
 | HDFS: non-default block size | full file uploaded again with 32 MB blocks (2 blocks instead of 1) |
@@ -61,7 +45,7 @@ Read in this order. Each page says what the step does, how to run it, what we go
 
 ## How to run everything
 
-Setup on a new laptop is in [docs/00-setup.md](docs/00-setup.md). After that:
+After installing Hadoop, Pig and Hive:
 
 ```bash
 cd ~/Desktop/BDA/P11-Energy
@@ -95,7 +79,6 @@ P11-Energy/
   env.sh           source this first; puts all tools on PATH
   requirements.txt Python packages
   run_all.py       scale test (Step 8)
-  docs/            one page per step, plus findings
   setup/           Hadoop and Hive config, start/stop scripts
   prep/            reshape.py (wide CSV to long CSV)
   hdfs/            hdfs_commands.sh
@@ -105,8 +88,6 @@ P11-Energy/
   charts/          make_charts.py and the PNG charts
   results/         every output: CSVs, counters, logs, timing tables
   screenshots/     one folder per step (added by each member)
-  report/          final report (PDF)
-  slides/          P11_Energy_Presentation.pptx (21 slides, speaker notes) and the same as PDF
 ```
 
 `data/` (the downloaded and reshaped CSVs) is not in git; anyone can rebuild it with the Step 1 commands.

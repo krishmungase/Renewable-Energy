@@ -1,4 +1,4 @@
-# Data is too big for GitHub. Download it with the steps in docs/01-data.md
+# Data is too big for GitHub
 data/
 
 # Local runtime state (HDFS blocks, Hive metastore, logs, Python packages)
@@ -24,10 +24,8 @@ node_modules/
 
 # Private team notes, not for submission
 PLAN.md
-docs/10-viva.md
 
-# Slide build tooling (only the finished .pptx and .pdf are submitted)
-slides/build_slides.js
-slides/package.json
-slides/package-lock.json
-slides/assets/
+# Docs, report and slides are kept local, not on GitHub
+docs/
+report/
+slides/
